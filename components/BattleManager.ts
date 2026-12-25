@@ -1138,7 +1138,7 @@ export default class BattleManager {
     const { targetPokemonId, targetMoveName, player } = options;
 
     if (player && this.isPlayerBattling(player.socketId)) {
-      return { ok: false, message: "You can't use bag items during a battle." };
+      return { ok: false, message: "No puedes usar objetos de la mochila durante un combate." };
     }
 
     const user = await this.auth.getUserForBattle(userId);
@@ -1147,11 +1147,11 @@ export default class BattleManager {
     const itemDefinition = this.getCachedItemDefinition(itemId, item?.name ?? "");
 
     if (!user || !item || !itemDefinition || item.quantity <= 0) {
-      return { ok: false, message: "That item is no longer available." };
+      return { ok: false, message: "Ese objeto ya no está disponible." };
     }
 
     if (!["usable", "berries", "quest"].includes(item.category)) {
-      return { ok: false, message: "That item cannot be used from the bag." };
+      return { ok: false, message: "Ese objeto no se puede usar desde la mochila." };
     }
 
     const effect = classifyFieldItem({
@@ -1161,7 +1161,7 @@ export default class BattleManager {
     });
 
     if (!effect) {
-      return { ok: false, message: `${item.name} can't be used right now.` };
+      return { ok: false, message: `${item.name} no se puede usar ahora mismo.` };
     }
 
     // ----- Field / party-wide effects (no single Venomon target) -----------
@@ -1373,7 +1373,7 @@ export default class BattleManager {
       }
 
       default:
-        return { ok: false, message: `${item.name} can't be used right now.` };
+        return { ok: false, message: `${item.name} no se puede usar ahora mismo.` };
     }
   }
 
