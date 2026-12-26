@@ -12,7 +12,8 @@ populate, audit, and repair it.
 
 ## Ground rules
 
-- `data_pokemonEssentials.zip` (22 MB) is the original Essentials project
+- Local only, never commit (both contain Redis dumps with account data):
+  `data_pokemonEssentials.zip` (22 MB) is the original Essentials project
   export; `data.tar.gz` (5 MB) is archived data; `migration-data/rxdata_json`
   holds converted RMXP data. Don't extract or read these wholesale — pull the
   specific file you need.

@@ -8,3 +8,32 @@ prompt
 /dist/
 data
 contracts.json
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*deploy_key*
+password.txt
+production.txt
+*service-account*.json
+
+# Database dumps and archives (they hold player accounts and password hashes)
+*.rdb
+*.aof
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.zip
+*.7z
+*.tar
+*.tgz
+*.tar.gz
+appendonlydir/

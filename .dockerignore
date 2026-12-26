@@ -9,3 +9,12 @@ npm-debug.log*
 README.md
 RESOURCES.md
 SMTP_DEV.md
+
+# Secrets, database dumps and archives must not end up in the image
+.env.*
+*.pem
+*.key
+*.rdb
+*.db
+*.zip
+*.tar.gz

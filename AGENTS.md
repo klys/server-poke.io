@@ -64,7 +64,7 @@ Copy values from `.env.example` when setting up a local environment. Important v
 - `PORT`: server port, defaults to `3001`
 - `CLIENT_ORIGIN`: allowed Socket.IO CORS origin, defaults to `http://localhost:3000`
 - `REDIS_URL`: Redis connection string
-- `JWT_SECRET`: required for stable auth behavior; the app falls back to an unsafe dev default if missing
+- `JWT_SECRET`: required for stable auth behavior; if missing or a placeholder, a random one is used and logins end on every restart
 - `AUTH_*_TTL_SECONDS`: auth/session/email-token TTL controls
 - `APP_PUBLIC_URL`, `EMAIL_VALIDATION_PATH`, `PASSWORD_RESET_PATH`: used to build links in outgoing emails
 - `SMTP_*`: if missing, the app starts with email delivery disabled

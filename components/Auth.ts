@@ -769,6 +769,23 @@ const BLOCKED_POKEMON_NICKNAMES = new Set([
     "whore"
 ]);
 
+/** Values published in this repository; anyone could sign tokens with them. */
+const PUBLIC_JWT_SECRETS = new Set(["dev-only-change-me", "change-me"]);
+
+/**
+ * JWT_SECRET, or a random per-process secret when it is missing or is one of
+ * the published placeholders. With the random one, logins end on restart.
+ */
+function resolveJwtSecret():string {
+    const configured = process.env.JWT_SECRET?.trim();
+    if (configured && !PUBLIC_JWT_SECRETS.has(configured)) {
+        return process.env.JWT_SECRET as string;
+    }
+
+    console.warn("JWT_SECRET is missing or a public placeholder. Using a random one: players must log in again after each restart.");
+    return crypto.randomBytes(48).toString("hex");
+}
+
 export default class Auth {
     private readonly redis:RedisClientType;
     private readonly mailService:MailService;
@@ -792,7 +809,7 @@ export default class Auth {
     constructor(redis:RedisClientType, mailService:MailService) {
         this.redis = redis;
         this.mailService = mailService;
-        this.jwtSecret = process.env.JWT_SECRET || "dev-only-change-me";
+        this.jwtSecret = resolveJwtSecret();
         this.sessionTtlSeconds = Number(process.env.AUTH_SESSION_TTL_SECONDS || 60 * 60 * 24 * 7);
         this.passwordPepper = process.env.AUTH_PEPPER || "";
         this.emailValidationTtlSeconds = Number(process.env.AUTH_EMAIL_VALIDATION_TTL_SECONDS || 60 * 60 * 24);
@@ -801,10 +818,6 @@ export default class Auth {
     }
 
     public async initialize() {
-        if (!process.env.JWT_SECRET) {
-            console.warn("JWT_SECRET is not set. Using a development fallback secret.");
-        }
-
         if (!this.redis.isOpen) {
             throw new Error("Redis client must be initialized before Auth.");
         }
